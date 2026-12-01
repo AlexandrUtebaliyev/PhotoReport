@@ -1,5 +1,5 @@
 // Service worker: app shell — cache-first, CSV таблицы — network-first с откатом на кэш.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL_CACHE = `photoreport-shell-${VERSION}`;
 const DATA_CACHE = `photoreport-data-${VERSION}`;
 const EXT_CACHE = `photoreport-ext-${VERSION}`;
@@ -14,7 +14,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {

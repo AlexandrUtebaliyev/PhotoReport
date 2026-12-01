@@ -27,6 +27,13 @@ startRouter(view, {
 });
 
 if ('serviceWorker' in navigator) {
+  // новая версия SW взяла управление — перезагружаем страницу один раз, чтобы показать свежий код
+  if (navigator.serviceWorker.controller) {
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!reloaded) { reloaded = true; location.reload(); }
+    });
+  }
   addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('SW не зарегистрирован', e));
   });

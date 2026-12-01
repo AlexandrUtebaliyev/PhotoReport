@@ -3,22 +3,31 @@
 // ID Google-таблицы (часть ссылки между /d/ и /edit)
 export const SHEET_ID = '1qlp65ur6bxked5niY2O0Zn1Awh7vHmdBSmIv20G93TE';
 
-// Месяцы: новые сверху. sheet — имя листа в таблице, current — лист, куда бот пишет сейчас.
-// Для текущего месяца берётся лист «Фото». Одноимённый месячный лист (November)
-// сюда НЕ добавляем, чтобы строки не задвоились.
-export const MONTHS = [
-  { key: '2026-11', label: 'Ноябрь 2026',  sheet: 'Фото',      current: true },
-  { key: '2026-10', label: 'Октябрь 2026', sheet: 'October' },
-  { key: '2026-09', label: 'Сентябрь 2026', sheet: 'September' },
-  { key: '2026-08', label: 'Август 2026',  sheet: 'August' },
-  { key: '2026-07', label: 'Июль 2026',    sheet: 'July' },
-  { key: '2026-06', label: 'Июнь 2026',    sheet: 'June' },
-  { key: '2026-05', label: 'Май 2026',     sheet: 'May' },
-  { key: '2026-04', label: 'Апрель 2026',  sheet: 'April' },
-];
+// Месяцы: новые сверху, строятся автоматически от FIRST_MONTH до текущего месяца.
+// Лист месяца называется <Month>_<год> (December_2026). Лист «Фото» — только для бота,
+// приложение его не читает: лист текущего месяца зеркалирует «Фото» формулой.
+const FIRST_MONTH = { year: 2026, month: 4 };
+const MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTH_RU = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
 
-// Листы, которые приложение никогда не читает (справочно)
-export const IGNORED_SHEETS = ['Copy of Фото', 'November'];
+function buildMonths(now = new Date()) {
+  const list = [];
+  let y = now.getFullYear();
+  let m = now.getMonth() + 1;
+  const first = FIRST_MONTH.year * 12 + FIRST_MONTH.month;
+  while (y * 12 + m >= first) {
+    list.push({
+      key: `${y}-${String(m).padStart(2, '0')}`,
+      label: `${MONTH_RU[m - 1]} ${y}`,
+      sheet: `${MONTH_EN[m - 1]}_${y}`,
+      current: list.length === 0,
+    });
+    if (--m === 0) { m = 12; y--; }
+  }
+  return list;
+}
+
+export const MONTHS = buildMonths();
 
 // Сведение вариантов написания заказчика к одному. Ключи сравниваются без регистра
 // и без лишних пробелов.

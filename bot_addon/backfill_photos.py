@@ -9,7 +9,7 @@ t.me/c/<chat>/<message_id>, ищет файл в SAVE_DIR бота (структ
 Запускать из папки бота (рядом с config.py и sheets.py):
     python backfill_photos.py                  # --dry-run (по умолчанию): только отчёт
     python backfill_photos.py --apply          # загрузка и запись в таблицу
-    python backfill_photos.py --apply --sheets Фото October
+    python backfill_photos.py --apply --sheets Фото October_2026
 Лог: backfill_photos.log
 """
 
@@ -19,6 +19,7 @@ import argparse
 import logging
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import gspread
@@ -27,7 +28,12 @@ from google.oauth2.service_account import Credentials
 from config import CHAT_CONFIG, GOOGLE_CREDENTIALS_FILE, SAVE_DIR
 
 PHOTO_ID_HEADER = "Фото ID"
-IGNORED_SHEETS = {"Copy of Фото"}
+# Лист текущего месяца (напр. December_2026) — зеркало «Фото» (формула FILTER): писать в него
+# нельзя, ID берётся из «Фото».
+_MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July",
+              "August", "September", "October", "November", "December"]
+_now = datetime.now()
+IGNORED_SHEETS = {f"{_MONTHS_EN[_now.month - 1]}_{_now.year}"}
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 LINK_RE = re.compile(r"t\.me/c/(\d+)/(\d+)")
 

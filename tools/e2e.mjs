@@ -64,7 +64,7 @@ try {
     check(`[${width}] карточек в ленте`, (await ev('document.querySelectorAll(".card").length')) >= 1);
     await shot(`feed-${width}`);
     await nav('#/stats'); check(`[${width}] сводка без скролла`, await ev('document.documentElement.scrollWidth <= innerWidth')); await shot(`stats-${width}`, true);
-    await nav('#/archive', 4000); check(`[${width}] архив: 8 карточек`, (await ev('document.querySelectorAll(".month-card").length')) === 8); await shot(`archive-${width}`);
+    await nav('#/archive', 4000); check(`[${width}] архив: 8 карточек`, (await ev('document.querySelectorAll(".month-card").length')) === 9); await shot(`archive-${width}`);
     await nav('#/', 1500);
   }
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
@@ -90,10 +90,10 @@ try {
   // месячный селектор
   await nav('#/', 1500);
   await ev('document.querySelector("#monthBtn").click()'); await sleep(300);
-  check('bottom-sheet месяцев', (await ev('document.querySelectorAll(".sheet-item").length')) === 8);
+  check('bottom-sheet месяцев', (await ev('document.querySelectorAll(".sheet-item").length')) === 9);
   await shot('sheet');
   await ev('document.querySelectorAll(".sheet-item")[1].click()'); await sleep(3000);
-  check('?m=October выбран', (await ev('location.search')).includes('October'), await ev('document.querySelector(".total")?.textContent'));
+  check('?m=November_2026 выбран', (await ev('location.search')).includes("November_2026"), await ev('document.querySelector(".total")?.textContent'));
   // PWA
   const sw = await ev('(async()=>{const r=await navigator.serviceWorker.ready;return !!r.active})()');
   check('service worker активен', sw === true);

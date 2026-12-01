@@ -1,5 +1,5 @@
 // Service worker: app shell — cache-first, CSV таблицы — network-first с откатом на кэш.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL_CACHE = `photoreport-shell-${VERSION}`;
 const DATA_CACHE = `photoreport-data-${VERSION}`;
 const EXT_CACHE = `photoreport-ext-${VERSION}`;

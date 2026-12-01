@@ -64,11 +64,13 @@ try {
     check(`[${width}] карточек в ленте`, (await ev('document.querySelectorAll(".card").length')) >= 1);
     await shot(`feed-${width}`);
     await nav('#/stats'); check(`[${width}] сводка без скролла`, await ev('document.documentElement.scrollWidth <= innerWidth')); await shot(`stats-${width}`, true);
-    await nav('#/archive', 4000); check(`[${width}] архив: 8 карточек`, (await ev('document.querySelectorAll(".month-card").length')) === 9); await shot(`archive-${width}`);
+    await nav('#/archive', 4000); check(`[${width}] архив: 9 карточек`, (await ev('document.querySelectorAll(".month-card").length')) === 9); await shot(`archive-${width}`);
     await nav('#/', 1500);
   }
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await nav('#/', 1500);
+  // текущий месяц может быть почти пустым — дальнейшие проверки на ноябре
+  await ev("location.href = location.pathname + '?m=November_2026#/'"); await sleep(4000);
   // поиск по марке
   await ev('document.querySelector("#openSearch").click()'); await sleep(200);
   await ev('(()=>{const q=document.querySelector("#q");q.value="К-10";q.dispatchEvent(new Event("input",{bubbles:true}))})()'); await sleep(400);
